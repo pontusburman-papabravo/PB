@@ -84,7 +84,7 @@ const swedishProducts = products.map((product) => {
     audience:
       'De som övningskör och de godkända handledare som övar med dem i Sverige — föräldrar, partner eller andra — vare sig de precis har börjat eller har kört i flera månader.',
     status:
-      'En produkt i drift på webben, i App Store för iPhone och på Google Play för Android. Prova Körpasset gratis i 3 dagar. Köp om du vill fortsätta. Kampanjpris 249 kr inklusive moms till och med 31 december 2026, därefter 399 kr. Ett köp ger 24 månaders tillgång. Ingen automatisk förnyelse. Presentkort finns på korpasset.se/presentkort. Varje körpass följer fyra steg: Förbered, Öva, Utvärdera, Följ upp.',
+      'En produkt i drift på webben, i App Store för iPhone och på Google Play för Android. Prova Körpasset gratis i 3 dagar. Köp om du vill fortsätta. Kampanjpris 249 kr inklusive moms till och med 31 december 2026, därefter 399 kr. Ett köp ger 24 månaders tillgång. Ingen automatisk förnyelse. Gratisperioden kan för närvarande inte startas i iPhone-appen. Presentkort finns på korpasset.se/presentkort. Varje körpass följer fyra steg: Förbered, Öva, Utvärdera, Följ upp.',
     practice:
       'Bygget omfattar eleven och handledaren, släppet och analys. Det omfattar också gränsen: Körpasset stödjer övning. Det betygsätter inte ett prov, och det ersätter inte en trafikskola eller Transportstyrelsen.',
   };
