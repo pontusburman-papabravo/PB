@@ -71,7 +71,7 @@ export const products: Product[] = [
     audience:
       'Learner drivers and the approved supervisors who practise with them in Sweden — parents, partners or others — whether they are just starting or have already been driving for months.',
     status:
-      'A live product on the web, on the App Store for iPhone and on Google Play for Android. Free to try for up to three assessed driving sessions within 30 days, then 399 SEK for 24 months, with no automatic renewal. Gift cards are sold at korpasset.se/presentkort. Each session follows four steps: Förbered, Öva, Utvärdera, Följ upp.',
+      'A live product on the web, on the App Store for iPhone and on Google Play for Android. Try Körpasset free for 3 days. Buy if you want to continue. Campaign price 249 SEK including VAT through 31 December 2026, then 399 SEK. One purchase gives 24 months of access. No automatic renewal. The free trial cannot currently be started in the iPhone app. Gift cards are sold at korpasset.se/presentkort. Each session follows four steps: Förbered, Öva, Utvärdera, Följ upp.',
     practice:
       'The build covers the learner and the supervisor, the release, and analytics. It also covers the limit: Körpasset supports practice. It does not grade an exam, and it does not replace a driving school or Transportstyrelsen.',
     links: [
