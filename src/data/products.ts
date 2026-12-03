@@ -3,6 +3,15 @@ export type ProductLink = {
   href: string;
 };
 
+// 2027-01-01 00:00 in Europe/Stockholm is CET (UTC+1). There is no DST at that instant.
+export const KORPASSET_PRICE_SWITCH_AT = '2027-01-01T00:00:00+01:00';
+
+export type ProductPriceSwitch = {
+  at: string;
+  before: string;
+  after: string;
+};
+
 export type Product = {
   name: string;
   aka?: string;
@@ -12,6 +21,8 @@ export type Product = {
   idea: string;
   audience: string;
   status: string;
+  /** When set, only the price sentences in status are switched at `priceSwitch.at`. */
+  priceSwitch?: ProductPriceSwitch;
   practice: string;
   links: ProductLink[];
   specimen?: string;
@@ -72,6 +83,12 @@ export const products: Product[] = [
       'Learner drivers and the approved supervisors who practise with them in Sweden — parents, partners or others — whether they are just starting or have already been driving for months.',
     status:
       'A live product on the web, on the App Store for iPhone and on Google Play for Android. Try Körpasset free for 3 days. Buy if you want to continue. Campaign price 249 SEK including VAT through 31 December 2026, then 399 SEK. One purchase gives 24 months of access. No automatic renewal. The free trial cannot currently be started in the iPhone app. Gift cards are sold at korpasset.se/presentkort. Each session follows four steps: Förbered, Öva, Utvärdera, Följ upp.',
+    priceSwitch: {
+      at: KORPASSET_PRICE_SWITCH_AT,
+      before:
+        'Campaign price 249 SEK including VAT through 31 December 2026, then 399 SEK. One purchase gives 24 months of access. No automatic renewal.',
+      after: '399 SEK including VAT for 24 months of access. No automatic renewal.',
+    },
     practice:
       'The build covers the learner and the supervisor, the release, and analytics. It also covers the limit: Körpasset supports practice. It does not grade an exam, and it does not replace a driving school or Transportstyrelsen.',
     links: [
