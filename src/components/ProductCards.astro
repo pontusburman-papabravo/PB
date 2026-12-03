@@ -15,6 +15,25 @@ const TitleTag = detailed ? 'h2' : 'h3';
 function lines(value: string) {
   return value.split('\n');
 }
+
+function statusWithPriceSwitch(product: Product) {
+  const sw = product.priceSwitch;
+  if (!sw) return null;
+  const index = product.status.indexOf(sw.before);
+  if (index === -1) {
+    throw new Error(`priceSwitch.before was not found in status for ${product.name}`);
+  }
+  if (product.status.indexOf(sw.before, index + 1) !== -1) {
+    throw new Error(`priceSwitch.before is not unique in status for ${product.name}`);
+  }
+  return {
+    lead: product.status.slice(0, index),
+    trail: product.status.slice(index + sw.before.length),
+    at: sw.at,
+    before: sw.before,
+    after: sw.after,
+  };
+}
 ---
 
 <div class:list={['built', { 'built-detailed': detailed }]}>
@@ -97,7 +116,16 @@ function lines(value: string) {
               <h3 class="product-sub">{labels.audience}</h3>
               <p>{product.audience}</p>
               <h3 class="product-sub">{labels.status}</h3>
-              <p>{product.status}</p>
+              {
+                (() => {
+                  const switched = statusWithPriceSwitch(product);
+                  return switched ? (
+                    <p>{switched.lead}<span data-pb-price-switch={switched.at}><span data-pb-price-current>{switched.before}</span><span data-pb-price-next hidden>{switched.after}</span></span>{switched.trail}</p>
+                  ) : (
+                    <p>{product.status}</p>
+                  );
+                })()
+              }
               <p>{product.practice}</p>
               <ul class="product-links">
                 {product.links.map((link) => (

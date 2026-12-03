@@ -1,4 +1,4 @@
-// Mobile navigation and the contact form.
+// Mobile navigation, the contact form, and the Körpasset price switch.
 // Do not add analytics or third-party calls here.
 // A future provider belongs in src/lib/analytics.ts, with the privacy page
 // and Content-Security-Policy updated in the same change.
@@ -100,5 +100,25 @@ function setupContactForm() {
   });
 }
 
+// Client-side switch of Körpasset's price sentences at 2027-01-01 00:00 Europe/Stockholm.
+// Without JavaScript the static markup keeps the campaign text (249 kr) visible.
+function shouldShowAfterPrice(nowMs, switchAt) {
+  const when = Date.parse(switchAt);
+  return Number.isFinite(when) && nowMs >= when;
+}
+
+function setupPriceSwitch() {
+  document.querySelectorAll('[data-pb-price-switch]').forEach((root) => {
+    const switchAt = root.getAttribute('data-pb-price-switch');
+    if (!shouldShowAfterPrice(Date.now(), switchAt)) return;
+    const current = root.querySelector('[data-pb-price-current]');
+    const next = root.querySelector('[data-pb-price-next]');
+    if (!current || !next) return;
+    current.setAttribute('hidden', '');
+    next.removeAttribute('hidden');
+  });
+}
+
 setupNav();
 setupContactForm();
+setupPriceSwitch();
