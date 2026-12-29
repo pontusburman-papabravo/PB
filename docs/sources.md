@@ -74,7 +74,7 @@ Education kept, in one sentence: a one-year systems engineering education, and S
 - Körpasset: `https://korpasset.se`
 - Körpasset on the App Store: `https://apps.apple.com/se/app/korpasset/id6814100094`
 - Körpasset on Google Play: `https://play.google.com/store/apps/details?id=se.korpasset.app`
-- Körpasset’s own site (checked 27 Oct 2026): try free for 3 days; campaign price 249 kr including VAT through 31 December 2026, then 399 kr for 24 months with no automatic renewal; gift cards at `https://korpasset.se/presentkort`. The site says that and links both stores.
+- Körpasset’s own site: try free for 3 days; one-time payment with 24 months of access and no subscription; current price is shown at `https://korpasset.se`; gift cards at `https://korpasset.se/presentkort`. Papa Bravo does not state a Körpasset price amount. The site says that and links both stores.
 
 My Star Day uses one cropped screen from the public marketing image on mystarday.app (the activity steps: where, who, how long, what happens next). Körpasset is set with its own line, “Övning idag. Frihet imorgon.”, as published on korpasset.se. Family quotes from the product sites are not reused.
 
